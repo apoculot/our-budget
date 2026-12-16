@@ -1,5 +1,5 @@
 // Lets the app open with no signal. Online it always loads the newest version first.
-const CACHE = 'our-budget-v1';
+const CACHE = 'our-budget-v2';
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -25,6 +25,18 @@ self.addEventListener('fetch', (e) => {
       } catch {
         return (await c.match('./')) || fetch(req);
       }
+    })());
+    return;
+  }
+  // App scripts and styles have the version in their name, so a saved copy never goes stale.
+  if (url.origin === location.origin && url.pathname.includes('/assets/')) {
+    e.respondWith((async () => {
+      const c = await caches.open(CACHE);
+      const hit = await c.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) c.put(req, res.clone());
+      return res;
     })());
     return;
   }
