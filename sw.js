@@ -1,12 +1,15 @@
 // Lets the app open with no signal. Online it always loads the newest version first.
-const CACHE = 'our-budget-v2';
+// The build fills in the version and the list of app files, so each release starts clean and the old files go away.
+const CACHE = 'our-budget-bde0679f02';
+const FONTS = 'our-budget-fonts';
+const FILES = ['assets/Activity-CZ6r-SwH.js', 'assets/Groceries-Cbhcxu79.js', 'assets/History-DYKgq5UZ.js', 'assets/Recap-C8cVKSiV.js', 'assets/Receipts-BUwLS9HR.js', 'assets/Review-BShBUIXb.js', 'assets/Settings-C2sgxZNe.js', 'assets/Summary-D9PQHFUv.js', 'assets/WhatIf-CBi65hO0.js', 'assets/index-B2dDG2dd.js', 'assets/index-Dl0uRPSv.css', 'assets/summary-jU9XRMwI.js'];
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([...SHELL, ...FILES].map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== FONTS).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -14,6 +17,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   const font = url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !font) return;
+  if (url.searchParams.has('check')) return; // looking for a new version: never saved
   if (req.mode === 'navigate') {
     // Newest page when online (gives up after 4 s on a weak signal), saved page otherwise.
     e.respondWith((async () => {
@@ -42,7 +46,7 @@ self.addEventListener('fetch', (e) => {
   }
   // Icons, manifest and fonts: saved copy first, refreshed in the background.
   e.respondWith((async () => {
-    const c = await caches.open(CACHE);
+    const c = await caches.open(font ? FONTS : CACHE);
     const hit = await c.match(req);
     const net = fetch(req).then((res) => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => hit);
     return hit || net;
