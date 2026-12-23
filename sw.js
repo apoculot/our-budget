@@ -1,8 +1,8 @@
 // Lets the app open with no signal. Online it always loads the newest version first.
 // The build fills in the version and the list of app files, so each release starts clean and the old files go away.
-const CACHE = 'our-budget-bde0679f02';
+const CACHE = 'our-budget-155f0dc9eb';
 const FONTS = 'our-budget-fonts';
-const FILES = ['assets/Activity-CZ6r-SwH.js', 'assets/Groceries-Cbhcxu79.js', 'assets/History-DYKgq5UZ.js', 'assets/Recap-C8cVKSiV.js', 'assets/Receipts-BUwLS9HR.js', 'assets/Review-BShBUIXb.js', 'assets/Settings-C2sgxZNe.js', 'assets/Summary-D9PQHFUv.js', 'assets/WhatIf-CBi65hO0.js', 'assets/index-B2dDG2dd.js', 'assets/index-Dl0uRPSv.css', 'assets/summary-jU9XRMwI.js'];
+const FILES = ['assets/Activity-D4QBrszm.js', 'assets/CheckIn-D_u-upZA.js', 'assets/Groceries-CQRlgkjQ.js', 'assets/History-D_53MwPX.js', 'assets/Recap-CUbwnG6z.js', 'assets/Receipts-DZJF24dT.js', 'assets/Review-DzQJ3e-2.js', 'assets/Settings-OvQHPRq0.js', 'assets/Summary-3qwTCc_I.js', 'assets/WhatIf-BpFzqBNj.js', 'assets/index-CP8pbAf8.css', 'assets/index-Dg8nlWX6.js', 'assets/summary-3ds1pT_k.js'];
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
