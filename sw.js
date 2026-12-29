@@ -1,8 +1,8 @@
 // Lets the app open with no signal. Online it always loads the newest version first.
 // The build fills in the version and the list of app files, so each release starts clean and the old files go away.
-const CACHE = 'our-budget-881857d039';
+const CACHE = 'our-budget-b37ec29d7a';
 const FONTS = 'our-budget-fonts';
-const FILES = ['assets/Activity-DPc33kPR.js', 'assets/CheckIn-BVoMdfyl.js', 'assets/Groceries-Bo4OQPrf.js', 'assets/History-BGfoWYgY.js', 'assets/People-SFpUXFZd.js', 'assets/Recap-DmsANbYh.js', 'assets/Receipts-BGuYxMoK.js', 'assets/Review-B5Uj05Ok.js', 'assets/Settings-CjakL2AE.js', 'assets/Sims-b6b7-1Cn.js', 'assets/Summary-CGLKKz1e.js', 'assets/grain-DzT2QQ7G.png', 'assets/index-B6jKLq_I.js', 'assets/index-D4YFBvd5.css', 'assets/summary-BTaK5iQB.js'];
+const FILES = ['assets/Activity-DsXr1fmc.js', 'assets/CheckIn-D6-Xu0Ck.js', 'assets/Groceries-DHaZEKNR.js', 'assets/History-CA5iUvTY.js', 'assets/People-CzJTf7rY.js', 'assets/Recap-mRL7fOEH.js', 'assets/Receipts-DZKcw2u_.js', 'assets/Review-DRYKnXKm.js', 'assets/Settings-ttzCaRWA.js', 'assets/Sims-so2-nheM.js', 'assets/Summary-CJ26ploK.js', 'assets/grain-DzT2QQ7G.png', 'assets/index-D4YFBvd5.css', 'assets/index-DzaBIH1F.js', 'assets/summary-ChE0Lv27.js'];
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
